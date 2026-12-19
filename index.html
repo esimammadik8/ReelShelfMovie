@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <title>ReelShelfMovie · Browse movies</title>
+</head>
+<!--first part about name and link i set-->
+<body>
+  <header id="nav" class="topbar"></header>
+<!--head that is nav i entrusted to js in ui.js-->
+  <main>
+    <section class="hero">
+      <h1>Find your next movie.</h1>
+      <label class="searchbox">
+        <span class="sr">Search movies</span>
+        <input id="search" type="search" placeholder="Search by title, e.g. Inception" autocomplete="off">
+      </label>
+<!--creat a part that get movie name with input /search by title api-->
+      <div id="chips" class="chips"></div>
+<!--genre chips-->
+    </section>
+
+    <section>
+      <h2 id="heading">Popular now</h2>
+      <div id="grid" class="grid"></div>
+      <div id="sentinel" aria-hidden="true"></div>
+      <p id="status" class="status" role="status"></p>           <!--?????????????????????????????????-->
+      <!-- skeleton cards: shown by CSS only while the grid and the status are both empty -->
+      <div class="grid grid-skel" aria-hidden="true">
+        <div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div>
+      </div>
+      <button id="more" class="btn" hidden>Load more</button>
+    </section>
+  </main>
+<!--hello here are carts and sentinel aria -->
+
+<!---ggggiiiiitititititittttt-->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/virtual-grid.js"></script>
+  <script src="js/infinite-scroll.js"></script>
+  <script src="js/home.js"></script>
+<!--it's important to call them In the order that it should be.-->
+
+</body>
+</html>
+

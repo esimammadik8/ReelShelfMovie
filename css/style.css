@@ -218,7 +218,7 @@ main.narrow { max-width: 560px; }
   background: var(--surface); border: 1px solid var(--accent); border-radius: var(--radius);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
-.toast p { margin: 0; font-size: 0.95rem; }
+.toast p { margin: 0; font-size: 0.45rem; }
 .toast-x {
   flex: none; width: 26px; height: 26px; line-height: 1; font-size: 1.3rem; cursor: pointer;
   color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 50%;

@@ -147,5 +147,5 @@ function showSignInToast() {
   showToast(`If you want to save your favorites or leave a comment under a video,
     <a href="${authUrl("signin")}">click to Sign in</a>
     <br>
-    <a href="${authUrl("signup")}">Or Sign up`);
+    <a href="${authUrl("signup")}">Or Sign up</a>`);
 }

@@ -1,6 +1,6 @@
 // The address of YOUR proxy (the Cloudflare Worker). Change this one line.
 // No "/" at the end.
-const PROXY = "https://reelshelfmovie.reelshelfmovie.esimammadik8.workers.dev";
+const PROXY = "https://reelshelfmovie.esimammadik8.workers.dev";
 
 const TMDB = {
   API_KEY: "",                       // the key now lives inside the Worker, not here

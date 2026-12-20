@@ -1,15 +1,10 @@
-// The address of YOUR proxy (the Cloudflare Worker). Change this one line.
-// No "/" at the end.
-const PROXY = "https://reelshelf-proxy.YOUR-NAME.workers.dev";
-
 const TMDB = {
-  API_KEY: "",                       // the key now lives inside the Worker, not here
-  BASE: PROXY + "/api",              // movie data  -> api.themoviedb.org/3
-  IMG: PROXY + "/img/w500",          // small posters -> image.tmdb.org/t/p/w500
-  IMG_BIG: PROXY + "/img/w1280",     // big backdrops -> image.tmdb.org/t/p/w1280
+  API_KEY: "9b628ce60b58a70eecf9a06bf2ead489",
+  BASE: "https://api.themoviedb.org/3",
+  IMG: "https://image.tmdb.org/t/p/w500",
+  IMG_BIG: "https://image.tmdb.org/t/p/w1280",
 };
-//tmdb links (now through the proxy)
-
+//tmdb api link and key
 const SUPABASE = {
   URL: "https://niuftnnyvojqajiaptfv.supabase.co",
   KEY: "sb_publishable_qqEBmLmF_M8y3dvQ7dd0zg_OTYMi_tL",

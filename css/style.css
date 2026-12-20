@@ -129,6 +129,7 @@ h2 { font-size: 1.4rem; margin: 28px 0 16px; letter-spacing: -0.01em; }
 .foot { max-width: 1120px; margin: 0 auto; padding: 24px 20px 40px; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--line); }
 
 @media (max-width: 640px) {
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 16px 12px; }   /* ← جدید */
   .detail-poster { width: 150px; }
   .detail-body { padding: 0; gap: 18px; }
   .detail-info { padding-top: 0; }

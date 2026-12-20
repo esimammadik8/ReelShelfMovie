@@ -19,7 +19,7 @@ export default {
     if (url.pathname.startsWith("/api/")) {
       target = new URL("https://api.themoviedb.org/3" + url.pathname.slice(4));
       url.searchParams.forEach((v, k) => target.searchParams.set(k, v));
-      target.searchParams.set("9b628ce60b58a70eecf9a06bf2ead489", env.TMDB_KEY);   // the real key is added here
+      target.searchParams.set("api_key", env.TMDB_KEY);   // the real key is added here
     } else if (url.pathname.startsWith("/img/")) {
       target = new URL("https://image.tmdb.org/t/p" + url.pathname.slice(4));
     } else {

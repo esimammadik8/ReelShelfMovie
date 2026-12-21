@@ -17,8 +17,5 @@
   "bugs": {
     "url": "https://github.com/esimammadik8/ReelShelfMovie/issues"
   },
-  "homepage": "https://github.com/esimammadik8/ReelShelfMovie#readme",
-  "dependencies": {
-    "bootstrap": "^5.3.9"
-  }
+  "homepage": "https://github.com/esimammadik8/ReelShelfMovie#readme"
 }

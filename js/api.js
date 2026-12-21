@@ -4,7 +4,6 @@ const LANG = localStorage.getItem("lang") === "fa-IR" ? "fa-IR" : "en-US";
 const CONTENT_LANG = LANG === "fa-IR" ? "fa" : "en";
 async function tmdb(path, params = {}) {
   const url = new URL(TMDB.BASE + path);
-  url.searchParams.set("api_key", TMDB.API_KEY);
   url.searchParams.set("language", LANG);
   Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
 

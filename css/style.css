@@ -61,7 +61,6 @@ main {
 /* top bar */
 .topbar {
   background: rgba(10, 15, 10, 0.55);   /* dark, 55% visible */
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
   backdrop-filter: blur(14px) saturate(140%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;

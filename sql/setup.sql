@@ -267,8 +267,3 @@ drop table if exists public.ratings;
 -- If you want to remove them, uncomment the next line:
 -- delete from public.comments where user_id in (select id from auth.users where is_anonymous);
 -- (Anonymous users themselves: Dashboard → Authentication → Users → filter "Anonymous" → delete.)
-alter table public.favorites
-  drop column title,
-  drop column poster_path,
-  drop column vote_average,
-  drop column release_date;

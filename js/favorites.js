@@ -26,16 +26,12 @@ const favorites = {
     }
     const { data, error } = await db
       .from("favorites")
-      .select("movie_id, title, poster_path, vote_average, release_date")
+      .select("movie_id")
       .eq("user_id", app.user.id)
       .order("created_at", { ascending: false });
     if (error) throw error;
     this._list = data.map((r) => ({
       id: r.movie_id,
-      title: r.title,
-      poster_path: r.poster_path,
-      vote_average: r.vote_average,
-      release_date: r.release_date,
     }));
     this._saveCount();
   },
@@ -63,17 +59,9 @@ const favorites = {
     }
     const row = {
       id: movie.id,
-      title: movie.title,
-      poster_path: movie.poster_path,
-      vote_average: movie.vote_average,
-      release_date: movie.release_date,
     };
     const { error } = await db.from("favorites").insert({
       movie_id: row.id,
-      title: row.title,
-      poster_path: row.poster_path,
-      vote_average: row.vote_average,
-      release_date: row.release_date || null,
     });
     if (error) throw error;
     this._list.unshift(row);

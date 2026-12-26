@@ -26,7 +26,7 @@ if (BACK.has(cameFrom)) {
 const box = document.getElementById("detail");
 const id = new URLSearchParams(location.search).get("id");
 //nav is home active box Variable get all detail and id creat string url for each web location
-bootPage("home", async function () {
+bootPage("", async function () {
   if (!id) {
     box.removeAttribute("aria-busy");
     box.innerHTML = `<p class="status">No movie selected. <a href="index.html">Back to browse</a></p>`;

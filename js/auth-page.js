@@ -1,3 +1,6 @@
+import { bootPage } from "./app.js";
+import { app, auth, rules, cleanPhoneRest, bindPhoneInput } from "./auth.js";
+import { renderNav, fadeIn } from "./ui.js";
 // Sign in / Sign up page
 bootPage("auth", () => {
   const params = new URLSearchParams(location.search);

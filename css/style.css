@@ -62,8 +62,8 @@ main {
 .topbar {
   background: rgba(10, 15, 10, 0.55);   /* dark, 55% visible */
   backdrop-filter: blur(14px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  display: flex;
+  border: 0;  
+  border-block: 1px solid rgba(255, 255, 255, 0.08);  display: flex;
   align-items: center;
   justify-content: space-between;
   max-width: 1120px;

@@ -17,5 +17,11 @@
   "bugs": {
     "url": "https://github.com/esimammadik8/ReelShelfMovie/issues"
   },
-  "homepage": "https://github.com/esimammadik8/ReelShelfMovie#readme"
+  "homepage": "https://github.com/esimammadik8/ReelShelfMovie#readme",
+  "devDependencies": {
+    "@eslint-react/eslint-plugin": "^5.30.10",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1"
+  }
 }

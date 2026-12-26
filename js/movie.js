@@ -1,3 +1,10 @@
+import { bootPage } from "./app.js";
+import { TMDB } from "./config.js";
+import { api, CONTENT_LANG } from "./api.js";
+import { app } from "./auth.js";
+import { favorites } from "./favorites.js";
+import { posterUrl, esc, fadeIn, showSignInToast, updateFavCount, showToast } from "./ui.js";
+
 const BACK = new Map([
   ["index.html", "← Back to browse"],
   ["favorites.html", "← Back to favorites"],

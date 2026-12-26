@@ -1,3 +1,8 @@
+import { bootPage } from "./app.js";
+import { app, auth, authUrl } from "./auth.js";
+import { reviews } from "./reviews.js";
+import { esc, fadeIn, showSignInToast } from "./ui.js";
+
 // Comment section of the movie page.
 //  - guest              -> sees comments + a "please Sign in / up" message
 //  - logged in, no phone -> sees a message to add the phone number

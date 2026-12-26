@@ -18,7 +18,12 @@ async function tmdb(path, params = {}) {
 const api = {
   popular: (page = 1) => tmdb("/movie/popular", { page }),
   search: (query, page = 1) => tmdb("/search/movie", { query, page }),
-  byGenre: (genreId, page = 1) => tmdb("/discover/movie", { with_genres: genreId, sort_by: "popularity.desc", page }),
+  byGenre: (genreId, page = 1) =>
+    tmdb("/discover/movie", {
+      with_genres: genreId,
+      sort_by: "popularity.desc",
+      page,
+    }),
   genres: () => tmdb("/genre/movie/list", { language: "en-US" }),
   movie: (id) => tmdb("/movie/" + id),
 };

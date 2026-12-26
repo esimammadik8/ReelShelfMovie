@@ -1,20 +1,19 @@
-
 function createVirtualGrid({ container, getItems, renderItem, buffer = 2 }) {
-  let cols = 1;          
-  let cardHeight = 0;    
-  let rowGap = 0;        
-  let lastWidth = 0;    
-  let lastKey = "";      
-  let ticking = false;   
-  let renderedStart = 0; 
-  let renderedEnd = 0;  
+  let cols = 1;
+  let cardHeight = 0;
+  let rowGap = 0;
+  let lastWidth = 0;
+  let lastKey = "";
+  let ticking = false;
+  let renderedStart = 0;
+  let renderedEnd = 0;
 
   function measure(items) {
     container.style.paddingTop = "0px";
     container.style.paddingBottom = "0px";
     const count = Math.min(12, items.length);
     container.innerHTML = items.slice(0, count).map(renderItem).join("");
-    renderedStart = 0;       
+    renderedStart = 0;
     renderedEnd = count;
 
     const first = container.firstElementChild;
@@ -44,10 +43,14 @@ function createVirtualGrid({ container, getItems, renderItem, buffer = 2 }) {
     if (!overlaps || container.children.length !== inDom) {
       container.innerHTML = make(start, end);
     } else {
-      for (let i = renderedStart; i < start; i++) container.firstElementChild.remove(); 
-      for (let i = end; i < renderedEnd; i++) container.lastElementChild.remove();        
-      if (start < renderedStart) container.insertAdjacentHTML("afterbegin", make(start, renderedStart));
-      if (end > renderedEnd) container.insertAdjacentHTML("beforeend", make(renderedEnd, end));
+      for (let i = renderedStart; i < start; i++)
+        container.firstElementChild.remove();
+      for (let i = end; i < renderedEnd; i++)
+        container.lastElementChild.remove();
+      if (start < renderedStart)
+        container.insertAdjacentHTML("afterbegin", make(start, renderedStart));
+      if (end > renderedEnd)
+        container.insertAdjacentHTML("beforeend", make(renderedEnd, end));
     }
     renderedStart = start;
     renderedEnd = end;
@@ -55,19 +58,24 @@ function createVirtualGrid({ container, getItems, renderItem, buffer = 2 }) {
 
   function render(force) {
     const items = getItems();
-    if (!items.length) { clear(); return; }
+    if (!items.length) {
+      clear();
+      return;
+    }
     if (!cardHeight && !measure(items)) return;
 
-    const rowHeight = cardHeight + rowGap;                
-    const totalRows = Math.ceil(items.length / cols);   
+    const rowHeight = cardHeight + rowGap;
+    const totalRows = Math.ceil(items.length / cols);
     const gridTop = container.getBoundingClientRect().top + window.scrollY;
-    const scrolledInside = window.scrollY - gridTop;      
+    const scrolledInside = window.scrollY - gridTop;
     const firstVisible = Math.floor(scrolledInside / rowHeight);
-    const lastVisible = Math.floor((scrolledInside + window.innerHeight) / rowHeight);
+    const lastVisible = Math.floor(
+      (scrolledInside + window.innerHeight) / rowHeight,
+    );
 
     let firstRow = Math.max(0, firstVisible - buffer);
     let lastRow = Math.min(totalRows - 1, lastVisible + buffer);
-    if (lastRow < firstRow) {                           
+    if (lastRow < firstRow) {
       firstRow = Math.min(firstRow, totalRows - 1);
       lastRow = firstRow;
     }
@@ -80,7 +88,8 @@ function createVirtualGrid({ container, getItems, renderItem, buffer = 2 }) {
     lastKey = key;
 
     container.style.paddingTop = firstRow * rowHeight + "px";
-    container.style.paddingBottom = (totalRows - 1 - lastRow) * rowHeight + "px";
+    container.style.paddingBottom =
+      (totalRows - 1 - lastRow) * rowHeight + "px";
 
     paint(start, end, items);
   }
@@ -96,7 +105,7 @@ function createVirtualGrid({ container, getItems, renderItem, buffer = 2 }) {
 
   function onResize() {
     if (container.clientWidth === lastWidth) return;
-    cardHeight = 0; 
+    cardHeight = 0;
     lastKey = "";
     schedule();
   }
@@ -105,8 +114,12 @@ function createVirtualGrid({ container, getItems, renderItem, buffer = 2 }) {
   window.addEventListener("resize", onResize);
 
   return {
-    refresh() { render(true); },  
-    reset() { clear(); },     
+    refresh() {
+      render(true);
+    },
+    reset() {
+      clear();
+    },
     destroy() {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", onResize);

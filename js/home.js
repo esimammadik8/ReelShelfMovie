@@ -2,10 +2,16 @@ import { bootPage } from "./app.js";
 import { api } from "./api.js";
 import { createVirtualGrid } from "./virtual-grid.js";
 import { createInfiniteScroll } from "./infinite-scroll.js";
-import { movieCard, bindFavButtons, bindImageFallback, fadeIn, esc } from "./ui.js";
+import {
+  movieCard,
+  bindFavButtons,
+  bindImageFallback,
+  fadeIn,
+  esc,
+} from "./ui.js";
 
 const grid = document.getElementById("grid");
-const sentinel = document.getElementById("sentinel"); 
+const sentinel = document.getElementById("sentinel");
 const status = document.getElementById("status");
 const moreBtn = document.getElementById("more");
 const chipsBox = document.getElementById("chips");
@@ -13,11 +19,11 @@ const searchInput = document.getElementById("search");
 const heading = document.getElementById("heading");
 //varibale
 
-let movies = [];   
+let movies = [];
 let state = { mode: "popular", query: "", genre: null, page: 1, totalPages: 1 };
-let isLoading = true;                //???????????????????????//
-let requestId = 0;    
-let failed = false;                 //???????????????????????//
+let isLoading = true; //???????????????????????//
+let requestId = 0;
+let failed = false; //???????????????????????//
 //varibale
 sessionStorage.setItem("backTo", "index.html");
 bindFavButtons(grid, () => movies);
@@ -31,11 +37,15 @@ const virtual = createVirtualGrid({
 //virtual reset and refresh
 const infinite = createInfiniteScroll({
   sentinel,
-  onReach: () => { if (canLoadMore()) load(false); },
+  onReach: () => {
+    if (canLoadMore()) load(false);
+  },
 });
 //infinitescroll
 function canLoadMore() {
-  return !isLoading && !failed && movies.length > 0 && state.page < state.totalPages;
+  return (
+    !isLoading && !failed && movies.length > 0 && state.page < state.totalPages
+  );
 }
 //4 Condition for canLoadMore
 function updateMoreButton() {
@@ -48,47 +58,51 @@ function updateMoreButton() {
   const hasMore = movies.length > 0 && state.page < state.totalPages;
   moreBtn.hidden = infinite.supported || !hasMore;
 }
-//status of moreBTN 
+//status of moreBTN
 async function load(reset) {
-  if (!reset && isLoading) return;        
-  const myId = ++requestId;                
-  const page = reset ? 1 : state.page + 1; 
+  if (!reset && isLoading) return;
+  const myId = ++requestId;
+  const page = reset ? 1 : state.page + 1;
   isLoading = true;
   failed = false;
-//reset status
+  //reset status
   if (reset) {
     movies = [];
     virtual.reset();
   }
   status.textContent = reset ? "" : "Loading…";
   moreBtn.hidden = true;
-//user see what
+  //user see what
   try {
     let data;
     if (state.mode === "search") data = await api.search(state.query, page);
-    else if (state.mode === "genre") data = await api.byGenre(state.genre, page);
+    else if (state.mode === "genre")
+      data = await api.byGenre(state.genre, page);
     else data = await api.popular(page);
-//load status for using api
-    if (myId !== requestId) return;      
-//race condition
-    state.page = page;                     
+    //load status for using api
+    if (myId !== requestId) return;
+    //race condition
+    state.page = page;
     state.totalPages = data.total_pages;
     movies = movies.concat(data.results);
-    virtual.refresh();  
-    if (page === 1) fadeIn(grid);          // فقط بار اول/جستجوی جدید، نه هر صفحه‌ی بعدی                   
-    status.textContent = movies.length ? "" : "No movies found. Try another title.";
+    virtual.refresh();
+    if (page === 1) fadeIn(grid); // فقط بار اول/جستجوی جدید، نه هر صفحه‌ی بعدی
+    status.textContent = movies.length
+      ? ""
+      : "No movies found. Try another title.";
   } catch (err) {
     if (myId !== requestId) return;
-    failed = true;                         
-    status.textContent = "Could not load movies. Check your connection and try again.";
+    failed = true;
+    status.textContent =
+      "Could not load movies. Check your connection and try again.";
     console.error(err);
   } finally {
     if (myId === requestId) {
-        isLoading = false;
-        updateMoreButton();
-        infinite.recheck();
+      isLoading = false;
+      updateMoreButton();
+      infinite.recheck();
     }
-}
+  }
 }
 //virtual refresh and if isLoading = false infinite recheck
 async function loadGenres() {
@@ -96,9 +110,16 @@ async function loadGenres() {
     const { genres } = await api.genres();
     chipsBox.innerHTML =
       `<button class="chip on" data-id="">All</button>` +
-      genres.map((g) => `<button class="chip" data-id="${g.id}">${esc(g.name)}</button>`).join("");
-      fadeIn(chipsBox);
-  } catch (err) { console.error(err); }
+      genres
+        .map(
+          (g) =>
+            `<button class="chip" data-id="${g.id}">${esc(g.name)}</button>`,
+        )
+        .join("");
+    fadeIn(chipsBox);
+  } catch (err) {
+    console.error(err);
+  }
 }
 //genre chips and all is on default
 chipsBox.addEventListener("click", (e) => {
@@ -116,13 +137,15 @@ chipsBox.addEventListener("click", (e) => {
   }
   load(true);
 });
-//genre api searching and genre heading text status 
+//genre api searching and genre heading text status
 let timer;
 searchInput.addEventListener("input", () => {
   clearTimeout(timer);
   timer = setTimeout(() => {
     const q = searchInput.value.trim();
-    chipsBox.querySelectorAll(".chip").forEach((c, i) => c.classList.toggle("on", i === 0));
+    chipsBox
+      .querySelectorAll(".chip")
+      .forEach((c, i) => c.classList.toggle("on", i === 0));
     if (q) {
       state = { ...state, mode: "search", query: q };
       heading.textContent = `Results for “${q}”`;
@@ -135,7 +158,7 @@ searchInput.addEventListener("input", () => {
 });
 //serching time for Preventing results from getting mixed up
 moreBtn.addEventListener("click", () => load(movies.length === 0));
-//morebtn work 
+//morebtn work
 bootPage("home", () => {
   loadGenres();
   load(true);

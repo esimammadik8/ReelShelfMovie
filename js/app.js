@@ -18,7 +18,8 @@ const appReady = (async () => {
 let navDrawn = false;
 function bootPage(active, fn, opts = {}) {
   appReady.then(() => {
-    if (!navDrawn) {             // a page may call bootPage from several scripts
+    if (!navDrawn) {
+      // a page may call bootPage from several scripts
       navDrawn = true;
       renderNav(active);
       if (!app.user && opts.toast !== false) showSignInToast();

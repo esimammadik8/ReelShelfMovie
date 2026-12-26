@@ -3,7 +3,14 @@ import { TMDB } from "./config.js";
 import { api, CONTENT_LANG } from "./api.js";
 import { app } from "./auth.js";
 import { favorites } from "./favorites.js";
-import { posterUrl, esc, fadeIn, showSignInToast, updateFavCount, showToast } from "./ui.js";
+import {
+  posterUrl,
+  esc,
+  fadeIn,
+  showSignInToast,
+  updateFavCount,
+  showToast,
+} from "./ui.js";
 
 const BACK = new Map([
   ["index.html", "← Back to browse"],
@@ -21,19 +28,21 @@ const id = new URLSearchParams(location.search).get("id");
 //nav is home active box Variable get all detail and id creat string url for each web location
 bootPage("home", async function () {
   if (!id) {
-  box.removeAttribute("aria-busy");
-  box.innerHTML = `<p class="status">No movie selected. <a href="index.html">Back to browse</a></p>`;
-  return;
-}
-//check if user came in site without clicking a movie
+    box.removeAttribute("aria-busy");
+    box.innerHTML = `<p class="status">No movie selected. <a href="index.html">Back to browse</a></p>`;
+    return;
+  }
+  //check if user came in site without clicking a movie
   try {
     const m = await api.movie(id);
     document.title = m.title + " · ReelShelfMovie";
-//change the title
+    //change the title
     const faved = !!app.user && favorites.has(m.id);
-//check the movie is fav or not
-    const hours = m.runtime ? `${Math.floor(m.runtime / 60)} hours and ${m.runtime % 60} min` : "";
-//set time hours and min
+    //check the movie is fav or not
+    const hours = m.runtime
+      ? `${Math.floor(m.runtime / 60)} hours and ${m.runtime % 60} min`
+      : "";
+    //set time hours and min
     box.innerHTML = `
       ${m.backdrop_path ? `<div class="backdrop" style="background-image:url('${TMDB.IMG_BIG + m.backdrop_path}')"></div>` : ""}
       <div class="detail-body">
@@ -55,12 +64,15 @@ bootPage("home", async function () {
           ${faved ? "♥ In your favorites" : "♡ Add to favorites"}</button>
         </div>
       </div>`;
-//inerHTML get data by API 
+    //inerHTML get data by API
     fadeIn(box);
     document.getElementById("fav-btn").addEventListener("click", async (e) => {
       const btn = e.currentTarget;
       // guests: show the sign-in notification instead of saving
-      if (!app.user) { showSignInToast(); return; }
+      if (!app.user) {
+        showSignInToast();
+        return;
+      }
       btn.disabled = true;
       try {
         const now = await favorites.toggle(m);
@@ -75,11 +87,11 @@ bootPage("home", async function () {
         btn.disabled = false;
       }
     });
-//call fav-btn and check fav-btn
+    //call fav-btn and check fav-btn
   } catch (err) {
     box.innerHTML = `<p class="status">Could not load this movie. Check your API key and connection.</p>`;
     console.error(err);
   } finally {
-    box.removeAttribute("aria-busy");   // loading is over, whether it worked or failed
+    box.removeAttribute("aria-busy"); // loading is over, whether it worked or failed
   }
 });

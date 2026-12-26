@@ -38,8 +38,13 @@ function renderReviews(movieId) {
   fadeIn(box);
 
   const errEl = document.getElementById("rv-error");
-  const showError = (e) => { console.error(e); errEl.textContent = e.message || "Something went wrong."; };
-  const clearError = () => { errEl.textContent = ""; };
+  const showError = (e) => {
+    console.error(e);
+    errEl.textContent = e.message || "Something went wrong.";
+  };
+  const clearError = () => {
+    errEl.textContent = "";
+  };
 
   const list = document.getElementById("comment-list");
   const countEl = document.getElementById("comments-count");
@@ -49,12 +54,19 @@ function renderReviews(movieId) {
       const items = await reviews.list(movieId);
       countEl.textContent = items.length;
       list.innerHTML = items.length
-        ? items.map((c) => `
+        ? items
+            .map(
+              (c) => `
             <li class="comment" data-id="${esc(c.id)}" data-my-vote="${esc(c.myVote || "")}">
               <div class="c-head">
                 <strong>${esc(c.name)}</strong>
-                <time datetime="${esc(c.date)}">${new Date(c.date).toLocaleDateString("en-US",
-                  { year: "numeric", month: "short", day: "numeric" })}</time>
+                <time datetime="${esc(c.date)}">${new Date(
+                  c.date,
+                ).toLocaleDateString("en-US", {
+                  year: "numeric",
+                  month: "short",
+                  day: "numeric",
+                })}</time>
                 ${reviews.isMine(c) ? `<button type="button" class="c-del" aria-label="Delete your comment">Delete</button>` : ""}
               </div>
               <p>${esc(c.text)}</p>
@@ -64,10 +76,14 @@ function renderReviews(movieId) {
                 <button type="button" class="c-vote ${c.myVote === "dislike" ? "on" : ""}" data-vote="dislike"
                   aria-pressed="${c.myVote === "dislike"}" aria-label="Dislike">👎 <span>${c.dislikes}</span></button>
               </div>
-            </li>`).join("")
+            </li>`,
+            )
+            .join("")
         : `<li class="status">No comments yet. Be the first!</li>`;
       fadeIn(list, 0);
-    } catch (e) { showError(e); }
+    } catch (e) {
+      showError(e);
+    }
   }
 
   const form = document.getElementById("comment-form");
@@ -81,7 +97,9 @@ function renderReviews(movieId) {
         await reviews.add(movieId, textEl.value);
         textEl.value = "";
         await drawComments();
-      } catch (err) { showError(err); }
+      } catch (err) {
+        showError(err);
+      }
     });
   }
 
@@ -94,20 +112,32 @@ function renderReviews(movieId) {
         clearError();
         await reviews.remove(delBtn.closest(".comment").dataset.id);
         await drawComments();
-      } catch (err) { showError(err); }
+      } catch (err) {
+        showError(err);
+      }
       return;
     }
 
     const voteBtn = e.target.closest(".c-vote");
     if (!voteBtn) return;
-    if (!app.user) { showSignInToast(); return; }
-    if (!auth.canComment()) { showError(new Error("Add your phone number in your profile to vote.")); return; }
+    if (!app.user) {
+      showSignInToast();
+      return;
+    }
+    if (!auth.canComment()) {
+      showError(new Error("Add your phone number in your profile to vote."));
+      return;
+    }
 
     const li = voteBtn.closest(".comment");
     voteBtn.disabled = true;
     try {
       clearError();
-      await reviews.vote(li.dataset.id, voteBtn.dataset.vote, li.dataset.myVote || null);
+      await reviews.vote(
+        li.dataset.id,
+        voteBtn.dataset.vote,
+        li.dataset.myVote || null,
+      );
       await drawComments();
     } catch (err) {
       showError(err);
@@ -118,4 +148,6 @@ function renderReviews(movieId) {
   return drawComments();
 }
 
-bootPage("home", () => renderReviews(new URLSearchParams(location.search).get("id")));
+bootPage("home", () =>
+  renderReviews(new URLSearchParams(location.search).get("id")),
+);

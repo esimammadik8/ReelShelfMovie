@@ -1,7 +1,9 @@
 import { SUPABASE } from "./config.js";
 // Supabase client + everything about accounts (sign up / sign in / profile).
 // If the Supabase script could not load, the site still works as a guest browser.
-const db = window.supabase ? window.supabase.createClient(SUPABASE.URL, SUPABASE.KEY) : null;
+const db = window.supabase
+  ? window.supabase.createClient(SUPABASE.URL, SUPABASE.KEY)
+  : null;
 
 // current state, filled once by auth.init()
 const app = { user: null, profile: null };
@@ -30,7 +32,8 @@ const rules = {
   },
   password(v) {
     if (v.length < 6) return "Password must be at least 6 characters.";
-    if (!/[A-Za-z]/.test(v) || !/\d/.test(v)) return "Password must contain both letters and numbers.";
+    if (!/[A-Za-z]/.test(v) || !/\d/.test(v))
+      return "Password must contain both letters and numbers.";
     return "";
   },
 };
@@ -56,7 +59,10 @@ function authUrl(mode = "signin") {
   const p = new URLSearchParams({ mode });
   if (location.pathname.endsWith("movie.html")) {
     const id = new URLSearchParams(location.search).get("id");
-    if (id && /^\d+$/.test(id)) { p.set("from", "movie"); p.set("id", id); }
+    if (id && /^\d+$/.test(id)) {
+      p.set("from", "movie");
+      p.set("id", id);
+    }
   }
   return "auth.html?" + p.toString();
 }
@@ -84,7 +90,10 @@ const auth = {
       .select("username, first_name, last_name, phone")
       .eq("id", app.user.id)
       .maybeSingle();
-    if (error) { console.error(error); return null; }
+    if (error) {
+      console.error(error);
+      return null;
+    }
     return data;
   },
 
@@ -99,37 +108,58 @@ const auth = {
       email: email.trim().toLowerCase(),
       password,
       options: {
-        data: { username, first_name: firstName, last_name: lastName, phone: phone || "" },
+        data: {
+          username,
+          first_name: firstName,
+          last_name: lastName,
+          phone: phone || "",
+        },
       },
     });
     if (error) {
-      if (/database error/i.test(error.message)) throw new Error("That username is already taken.");
+      if (/database error/i.test(error.message))
+        throw new Error("That username is already taken.");
       throw error;
     }
     // Supabase answers with an empty identities list when the email already exists
-    if (data.user && data.user.identities && data.user.identities.length === 0) {
+    if (
+      data.user &&
+      data.user.identities &&
+      data.user.identities.length === 0
+    ) {
       throw new Error("This email is already registered. Try signing in.");
     }
     return { signedIn: !!data.session };
   },
 
   async signIn(email, password) {
-    const { error } = await db.auth.signInWithPassword({ email: email.trim().toLowerCase(), password });
+    const { error } = await db.auth.signInWithPassword({
+      email: email.trim().toLowerCase(),
+      password,
+    });
     if (error) {
-      if (/invalid login/i.test(error.message)) throw new Error("Wrong email or password.");
-      if (/not confirmed/i.test(error.message)) throw new Error("Please confirm your email first (check your inbox).");
+      if (/invalid login/i.test(error.message))
+        throw new Error("Wrong email or password.");
+      if (/not confirmed/i.test(error.message))
+        throw new Error("Please confirm your email first (check your inbox).");
       throw error;
     }
   },
 
   async signOut() {
     await db.auth.signOut();
-    try { localStorage.removeItem("favCount"); 
-    } catch {/* ignore */}
+    try {
+      localStorage.removeItem("favCount");
+    } catch {
+      /* ignore */
+    }
   },
 
   async setPhone(phone) {
-    const { error } = await db.from("profiles").update({ phone }).eq("id", app.user.id);
+    const { error } = await db
+      .from("profiles")
+      .update({ phone })
+      .eq("id", app.user.id);
     if (error) throw error;
     if (app.profile) app.profile.phone = phone;
   },
@@ -140,10 +170,15 @@ const auth = {
       .update({ username, first_name: firstName, last_name: lastName })
       .eq("id", app.user.id);
     if (error) {
-      if (error.code === "23505") throw new Error("That username is already taken.");
+      if (error.code === "23505")
+        throw new Error("That username is already taken.");
       throw error;
     }
-    Object.assign(app.profile, { username, first_name: firstName, last_name: lastName });
+    Object.assign(app.profile, {
+      username,
+      first_name: firstName,
+      last_name: lastName,
+    });
   },
 
   async changePassword(password) {
@@ -151,13 +186,23 @@ const auth = {
     if (error) throw error;
   },
 
-  isIn() { return !!app.user; },
-  canComment() { return !!(app.user && app.profile && app.profile.phone); },
+  isIn() {
+    return !!app.user;
+  },
+  canComment() {
+    return !!(app.user && app.profile && app.profile.phone);
+  },
   username() {
-    return app.profile ? app.profile.username : app.user ? app.user.email.split("@")[0] : "";
+    return app.profile
+      ? app.profile.username
+      : app.user
+        ? app.user.email.split("@")[0]
+        : "";
   },
   fullName() {
-    return app.profile ? (app.profile.first_name + " " + app.profile.last_name).trim() : "";
+    return app.profile
+      ? (app.profile.first_name + " " + app.profile.last_name).trim()
+      : "";
   },
 };
 export { db, app, rules, cleanPhoneRest, bindPhoneInput, authUrl, auth };

@@ -19,12 +19,14 @@ showSkeleton();
 
 // The database only keeps a snapshot (title, poster...) from the moment the heart
 // was pressed. Fresh data from TMDB (in the current site language) is kept here.
-const live = new Map();   // movie id -> fresh data
+const live = new Map(); // movie id -> fresh data
 
 async function refreshFromTmdb() {
   const list = favorites.all();
-  const results = await Promise.allSettled(list.map((m) => api.movie(m.id)));   // all at once
-  results.forEach((r, i) => { if (r.status === "fulfilled") live.set(list[i].id, r.value); });
+  const results = await Promise.allSettled(list.map((m) => api.movie(m.id))); // all at once
+  results.forEach((r, i) => {
+    if (r.status === "fulfilled") live.set(list[i].id, r.value);
+  });
 }
 
 // fresh data when we have it, otherwise the saved snapshot
@@ -52,13 +54,17 @@ function draw() {
 bootPage("fav", async () => {
   // guests don't see any favorites
   if (!app.user) {
-    grid.innerHTML = "";               // remove the skeleton
+    grid.innerHTML = ""; // remove the skeleton
     document.getElementById("fav-title").hidden = true;
     status.innerHTML = `Favorites are saved to your account.
       <a href="${authUrl("signin")}">Sign in</a> / <a href="${authUrl("signup")}">Sign up</a> to see yours.`;
     return;
   }
-  bindFavButtons(grid, () => movies.concat(favorites.all()), () => draw());
+  bindFavButtons(
+    grid,
+    () => movies.concat(favorites.all()),
+    () => draw(),
+  );
   bindImageFallback(grid);
   // the skeleton stays on screen while TMDB answers
   if (favorites.all().length) await refreshFromTmdb();

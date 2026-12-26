@@ -7,6 +7,7 @@ No framework and no build step: just static files.
 ## ✨ Features
 
 ### Browsing
+
 - **Popular movies** on the home page
 - **Search by title** with debounce (600 ms), so fast typing doesn't mix up results
 - **Genre chips** to filter movies
@@ -17,12 +18,14 @@ No framework and no build step: just static files.
 - **English / Persian (فارسی)** language switch (movie data is re-fetched in the selected language)
 
 ### Movie page
+
 - Backdrop, poster, rating, vote count, release date, runtime, genres and overview
 - Add / remove from favorites
 - Comments section with like / dislike on each comment
 - The "Back" button returns you to the page you came from (browse, favorites or my comments)
 
 ### Accounts
+
 - Sign up / sign in with email and password (Supabase Auth)
 - Only `@gmail.com` addresses are accepted
 - Unique username (case-insensitive, checked before sign-up), first name and last name
@@ -31,6 +34,7 @@ No framework and no build step: just static files.
 - Guests can browse, but get a notification when they try to favorite or comment
 
 ### Favorites and comments
+
 - **Favorites** are saved per account and only need an email. They are refreshed from TMDB when you open the favorites page.
 - **Comments and votes** require a mobile number on the profile. This is enforced in the database, not only in the browser.
 - **My comments** page: all your comments grouped by movie, with likes and dislikes
@@ -39,12 +43,12 @@ No framework and no build step: just static files.
 
 ## 🧰 Tech stack
 
-| Part | Technology |
-|------|------------|
-| Frontend | HTML, CSS, vanilla JavaScript |
-| Movie data | [TMDB API](https://developer.themoviedb.org/) |
+| Part              | Technology                                                        |
+| ----------------- | ----------------------------------------------------------------- |
+| Frontend          | HTML, CSS, vanilla JavaScript                                     |
+| Movie data        | [TMDB API](https://developer.themoviedb.org/)                     |
 | Auth and database | [Supabase](https://supabase.com/) (Postgres + Row Level Security) |
-| Fonts | Bricolage Grotesque, Vazirmatn (Google Fonts) |
+| Fonts             | Bricolage Grotesque, Vazirmatn (Google Fonts)                     |
 
 ## 📁 Project structure
 

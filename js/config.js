@@ -3,10 +3,10 @@
 const PROXY = "https://reelshelfmovie.esimammadik8.workers.dev";
 
 const TMDB = {
-  API_KEY: "",                       // the key now lives inside the Worker, not here
-  BASE: PROXY + "/api",              // movie data  -> api.themoviedb.org/3
-  IMG: PROXY + "/img/w500",          // small posters -> image.tmdb.org/t/p/w500
-  IMG_BIG: PROXY + "/img/w1280",     // big backdrops -> image.tmdb.org/t/p/w1280
+  API_KEY: "", // the key now lives inside the Worker, not here
+  BASE: PROXY + "/api", // movie data  -> api.themoviedb.org/3
+  IMG: PROXY + "/img/w500", // small posters -> image.tmdb.org/t/p/w500
+  IMG_BIG: PROXY + "/img/w1280", // big backdrops -> image.tmdb.org/t/p/w1280
 };
 //tmdb links (now through the proxy)
 

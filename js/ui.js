@@ -7,7 +7,7 @@ function fadeIn(el, delay = 60) {
   if (!el) return;
   el.style.setProperty("--delay", delay + "ms");
   el.classList.remove("fade-in");
-  void el.offsetWidth;           
+  void el.offsetWidth;
   el.classList.add("fade-in");
 }
 //animation
@@ -56,8 +56,10 @@ function esc(s) {
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
 }
-//security for innerhtml 
-function posterUrl(path) { return path ? TMDB.IMG + path : ""; }
+//security for innerhtml
+function posterUrl(path) {
+  return path ? TMDB.IMG + path : "";
+}
 //posterUrl
 function movieCard(m, opts = {}) {
   const year = (m.release_date || "").slice(0, 4) || "—";
@@ -66,9 +68,11 @@ function movieCard(m, opts = {}) {
   return `
     <article class="card">
       <a href="movie.html?id=${m.id}" class="poster">
-        ${m.poster_path
-          ? `<img src="${posterUrl(m.poster_path)}" alt="${esc(m.title)} poster" decoding="async"${opts.eager ? "" : ' loading="lazy"'}>`
-          : `<div class="no-poster">${esc(m.title)}</div>`}
+        ${
+          m.poster_path
+            ? `<img src="${posterUrl(m.poster_path)}" alt="${esc(m.title)} poster" decoding="async"${opts.eager ? "" : ' loading="lazy"'}>`
+            : `<div class="no-poster">${esc(m.title)}</div>`
+        }
         <span class="rating">${rating}</span>
       </a>
       <div class="meta">
@@ -88,7 +92,10 @@ function bindFavButtons(container, getMovies, onChange) {
     const btn = e.target.closest(".fav");
     if (!btn) return;
     // guests can't save favorites: show the sign-in notification instead
-    if (!app.user) { showSignInToast(); return; }
+    if (!app.user) {
+      showSignInToast();
+      return;
+    }
     const movie = getMovies().find((m) => m.id === Number(btn.dataset.id));
     if (!movie) return;
     btn.disabled = true;
@@ -97,7 +104,10 @@ function bindFavButtons(container, getMovies, onChange) {
       btn.classList.toggle("on", now);
       btn.textContent = now ? "♥" : "♡";
       btn.setAttribute("aria-pressed", now);
-      btn.setAttribute("aria-label", now ? "Remove from favorites" : "Add to favorites");
+      btn.setAttribute(
+        "aria-label",
+        now ? "Remove from favorites" : "Add to favorites",
+      );
       updateFavCount();
       if (onChange) onChange(movie, now);
     } catch (err) {
@@ -108,17 +118,21 @@ function bindFavButtons(container, getMovies, onChange) {
     }
   });
 }
-//fav btn 
+//fav btn
 function bindImageFallback(container) {
-  container.addEventListener("error", (e) => {
-    const img = e.target;
-    if (img.tagName !== "IMG") return;
-    console.warn("Poster failed to load:", img.src);
-    const box = document.createElement("div");
-    box.className = "no-poster";
-    box.textContent = img.alt.replace(/ poster$/, "");
-    img.replaceWith(box);
-  }, true);
+  container.addEventListener(
+    "error",
+    (e) => {
+      const img = e.target;
+      if (img.tagName !== "IMG") return;
+      console.warn("Poster failed to load:", img.src);
+      const box = document.createElement("div");
+      box.className = "no-poster";
+      box.textContent = img.alt.replace(/ poster$/, "");
+      img.replaceWith(box);
+    },
+    true,
+  );
 }
 //if image does not exist this function work
 // ---------- notification (toast) ----------
@@ -143,7 +157,7 @@ function showToast(html, ms = 8000) {
   el.querySelector(".toast-x").addEventListener("click", hideToast);
   el.hidden = false;
   el.classList.remove("toast-in");
-  void el.offsetWidth;            // restart the slide-in animation
+  void el.offsetWidth; // restart the slide-in animation
   el.classList.add("toast-in");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(hideToast, ms);
@@ -155,6 +169,14 @@ function showSignInToast() {
     <a href="${authUrl("signup")}">Or Sign up</a>`);
 }
 export {
-  fadeIn, renderNav, updateFavCount, esc, posterUrl, movieCard,
-  bindFavButtons, bindImageFallback, showToast, showSignInToast,
+  fadeIn,
+  renderNav,
+  updateFavCount,
+  esc,
+  posterUrl,
+  movieCard,
+  bindFavButtons,
+  bindImageFallback,
+  showToast,
+  showSignInToast,
 };

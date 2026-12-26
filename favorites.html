@@ -1,35 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <title>Favorites · ReelShelfMovie</title>
-</head>
-<body>
-  <!--first part about name and link i set-->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Vazirmatn:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Favorites · ReelShelfMovie</title>
+  </head>
+  <body>
+    <!--first part about name and link i set-->
 
-<header id="nav" class="topbar"></header>
-<!--head that is nav i entrusted to js in ui.js-->
+    <header id="nav" class="topbar"></header>
+    <!--head that is nav i entrusted to js in ui.js-->
 
-<main>
-  <a class="back" href="index.html">← Back to browse</a>
-  <h2 id="fav-title">Your favorites</h2>
-  <p id="status" class="status" role="status"></p>
-  <div id="grid" class="grid"></div>
-</main>
-<!--here are carts  -->
+    <main>
+      <a class="back" href="index.html">← Back to browse</a>
+      <h2 id="fav-title">Your favorites</h2>
+      <p id="status" class="status" role="status"></p>
+      <div id="grid" class="grid"></div>
+    </main>
+    <!--here are carts  -->
 
-<footer class="foot">
-  This product uses the TMDB API but is not endorsed or certified by TMDB.
-</footer>
+    <footer class="foot">
+      This product uses the TMDB API but is not endorsed or certified by TMDB.
+    </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script type="module" src="js/favorites-page.js"></script>
-<!--it's important to call them In the order that it should be.-->
-
-</body>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="js/favorites-page.js"></script>
+    <!--it's important to call them In the order that it should be.-->
+  </body>
 </html>

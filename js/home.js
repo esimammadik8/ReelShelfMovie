@@ -1,3 +1,9 @@
+import { bootPage } from "./app.js";
+import { api } from "./api.js";
+import { createVirtualGrid } from "./virtual-grid.js";
+import { createInfiniteScroll } from "./infinite-scroll.js";
+import { movieCard, bindFavButtons, bindImageFallback, fadeIn, esc } from "./ui.js";
+
 const grid = document.getElementById("grid");
 const sentinel = document.getElementById("sentinel"); 
 const status = document.getElementById("status");

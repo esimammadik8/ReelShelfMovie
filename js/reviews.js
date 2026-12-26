@@ -1,4 +1,4 @@
-// Comments (table "comments"). Name and user_id are filled by the database
+import { app, db } from "./auth.js";// Comments (table "comments"). Name and user_id are filled by the database
 // from the logged-in account, and the database only accepts comments from
 // accounts that have a phone number.
 const reviews = {
@@ -78,3 +78,4 @@ async listMine() {
     if (error) throw error;
   },
 };
+export { reviews };

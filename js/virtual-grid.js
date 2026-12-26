@@ -113,3 +113,4 @@ function createVirtualGrid({ container, getItems, renderItem, buffer = 2 }) {
     },
   };
 }
+export { createVirtualGrid };

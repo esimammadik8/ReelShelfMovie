@@ -15,3 +15,4 @@ const SUPABASE = {
   KEY: "sb_publishable_qqEBmLmF_M8y3dvQ7dd0zg_OTYMi_tL",
 };
 //supabase url link and key
+export { TMDB, SUPABASE };

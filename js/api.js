@@ -1,4 +1,4 @@
-
+import { TMDB } from "./config.js";
 // site language, saved by the language button in the header
 const LANG = localStorage.getItem("lang") === "fa-IR" ? "fa-IR" : "en-US";
 const CONTENT_LANG = LANG === "fa-IR" ? "fa" : "en";
@@ -23,3 +23,4 @@ const api = {
   movie: (id) => tmdb("/movie/" + id),
 };
 //api object
+export { LANG, CONTENT_LANG, api };

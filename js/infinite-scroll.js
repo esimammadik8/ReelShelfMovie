@@ -34,3 +34,4 @@ function createInfiniteScroll({
     },
   };
 }
+export { createInfiniteScroll };

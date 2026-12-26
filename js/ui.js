@@ -1,3 +1,8 @@
+import { TMDB } from "./config.js";
+import { LANG, CONTENT_LANG } from "./api.js";
+import { app, auth, authUrl } from "./auth.js";
+import { favorites } from "./favorites.js";
+
 function fadeIn(el, delay = 60) {
   if (!el) return;
   el.style.setProperty("--delay", delay + "ms");
@@ -149,3 +154,7 @@ function showSignInToast() {
     <br>
     <a href="${authUrl("signup")}">Or Sign up</a>`);
 }
+export {
+  fadeIn, renderNav, updateFavCount, esc, posterUrl, movieCard,
+  bindFavButtons, bindImageFallback, showToast, showSignInToast,
+};

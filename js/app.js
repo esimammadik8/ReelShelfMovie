@@ -1,3 +1,6 @@
+import { app, auth, authUrl } from "./auth.js";
+import { favorites } from "./favorites.js";
+import { renderNav, showSignInToast } from "./ui.js";
 // Runs once per page: loads the session, the profile and the favorites,
 // then lets each page draw itself.
 const appReady = (async () => {
@@ -30,3 +33,4 @@ function requireLogin() {
   location.replace(authUrl("signin"));
   return false;
 }
+export { bootPage, requireLogin };

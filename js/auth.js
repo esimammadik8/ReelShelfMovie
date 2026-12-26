@@ -1,3 +1,4 @@
+import { SUPABASE } from "./config.js";
 // Supabase client + everything about accounts (sign up / sign in / profile).
 // If the Supabase script could not load, the site still works as a guest browser.
 const db = window.supabase ? window.supabase.createClient(SUPABASE.URL, SUPABASE.KEY) : null;
@@ -123,7 +124,8 @@ const auth = {
 
   async signOut() {
     await db.auth.signOut();
-    try { localStorage.removeItem("favCount"); } catch (e) {}
+    try { localStorage.removeItem("favCount"); 
+    } catch (e) {}
   },
 
   async setPhone(phone) {
@@ -158,3 +160,4 @@ const auth = {
     return app.profile ? (app.profile.first_name + " " + app.profile.last_name).trim() : "";
   },
 };
+export { db, app, rules, cleanPhoneRest, bindPhoneInput, authUrl, auth };

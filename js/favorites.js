@@ -1,3 +1,4 @@
+import { app, db } from "./auth.js";
 // Favorites now live in Supabase (table "favorites"), one list per account.
 // A local copy (_list) is kept in memory so cards can be drawn without waiting.
 const favorites = {
@@ -62,3 +63,4 @@ const favorites = {
     return true;
   },
 };
+export { favorites };

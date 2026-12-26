@@ -1,6 +1,6 @@
 import { TMDB } from "./config.js";
 import { LANG, CONTENT_LANG } from "./api.js";
-import { app, auth, authUrl } from "./auth.js";
+import { app, authUrl } from "./auth.js";
 import { favorites } from "./favorites.js";
 
 function fadeIn(el, delay = 60) {

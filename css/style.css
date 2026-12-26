@@ -60,6 +60,10 @@ main {
 
 /* top bar */
 .topbar {
+  background: rgba(10, 15, 10, 0.55);   /* dark, 55% visible */
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -71,12 +75,6 @@ main {
   left: 0;
   right: 0;
   z-index: 1000;
-  background: radial-gradient(
-    ellipse at center,
-    transparent 0%,
-    rgba(18, 16, 24, 0.85) 100%,
-    transparent 100%
-  );
 }
 .brand {
   font-weight: 800;

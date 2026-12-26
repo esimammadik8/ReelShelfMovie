@@ -7,12 +7,12 @@ const favorites = {
   // remember how many favorites there are, so the favorites page can draw
   // that many skeleton cards on the NEXT visit before the data has arrived
   _saveCount() {
-    try { localStorage.setItem("favCount", this._list.length); } catch (e) {}
+    try { localStorage.setItem("favCount", this._list.length); } catch {/* ignore */}
   },
 
   async load() {
     this._list = [];
-    if (!app.user) { try { localStorage.removeItem("favCount"); } catch (e) {} return; }
+    if (!app.user) { try { localStorage.removeItem("favCount"); } catch {/* ignore */} return; }
     const { data, error } = await db
       .from("favorites")
       .select("movie_id, title, poster_path, vote_average, release_date")

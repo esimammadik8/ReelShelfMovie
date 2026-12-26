@@ -125,7 +125,7 @@ const auth = {
   async signOut() {
     await db.auth.signOut();
     try { localStorage.removeItem("favCount"); 
-    } catch (e) {}
+    } catch {/* ignore */}
   },
 
   async setPhone(phone) {

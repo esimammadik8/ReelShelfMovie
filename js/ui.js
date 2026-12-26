@@ -17,7 +17,7 @@ function renderNav(active) {
   if (app.user) {
     // logged in: profile (user id), favorites, my comments
     links = `
-      <a href="profile.html" class="${cls("profile")}">@${esc(auth.username())}</a>
+      <a href="profile.html" class="${cls("profile")}">Profile</a>
       <a href="favorites.html" class="${cls("fav")}">Favorites
         <span class="count" id="fav-count">${favorites.all().length}</span></a>
       <a href="my-comments.html" class="${cls("comments")}">Comments</a>`;

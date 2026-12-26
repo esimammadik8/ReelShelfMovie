@@ -1,0 +1,239 @@
+
+/Users/wallex/HTML/ReelShelfMovie/js/api.js
+   4:7   error  'CONTENT_LANG' is assigned a value but never used  no-unused-vars
+   6:23  error  'TMDB' is not defined                              no-undef
+  18:7   error  'api' is assigned a value but never used           no-unused-vars
+
+/Users/wallex/HTML/ReelShelfMovie/js/app.js
+   5:11  error  'auth' is not defined                     no-undef
+   6:11  error  'favorites' is not defined                no-undef
+  16:10  error  'bootPage' is defined but never used      no-unused-vars
+  20:7   error  'renderNav' is not defined                no-undef
+  21:12  error  'app' is not defined                      no-undef
+  21:46  error  'showSignInToast' is not defined          no-undef
+  28:10  error  'requireLogin' is defined but never used  no-unused-vars
+  29:7   error  'app' is not defined                      no-undef
+  30:20  error  'authUrl' is not defined                  no-undef
+
+/Users/wallex/HTML/ReelShelfMovie/js/auth-page.js
+    2:1   error  'bootPage' is not defined        no-undef
+   14:7   error  'app' is not defined             no-undef
+   46:5   error  'renderNav' is not defined       no-undef
+   89:7   error  'bindPhoneInput' is not defined  no-undef
+   97:21  error  'rules' is not defined           no-undef
+  101:19  error  'auth' is not defined            no-undef
+  111:23  error  'rules' is not defined           no-undef
+  113:9   error  'rules' is not defined           no-undef
+  117:13  error  'auth' is not defined            no-undef
+  134:13  error  'cleanPhoneRest' is not defined  no-undef
+  137:18  error  'rules' is not defined           no-undef
+  138:18  error  'rules' is not defined           no-undef
+  139:17  error  'rules' is not defined           no-undef
+  140:21  error  'rules' is not defined           no-undef
+  141:21  error  'rules' is not defined           no-undef
+  152:34  error  'auth' is not defined            no-undef
+  182:3   error  'fadeIn' is not defined          no-undef
+
+/Users/wallex/HTML/ReelShelfMovie/js/auth.js
+    3:59  error  'SUPABASE' is not defined                   no-undef
+    3:73  error  'SUPABASE' is not defined                   no-undef
+   44:10  error  'bindPhoneInput' is defined but never used  no-unused-vars
+   54:10  error  'authUrl' is defined but never used         no-unused-vars
+   64:7   error  'auth' is assigned a value but never used   no-unused-vars
+  126:57  error  'e' is defined but never used               no-unused-vars
+  126:60  error  Empty block statement                       no-empty
+
+/Users/wallex/HTML/ReelShelfMovie/js/comments-page.js
+   2:1   error  'bootPage' is not defined      no-undef
+   3:8   error  'requireLogin' is not defined  no-undef
+   7:25  error  'reviews' is not defined       no-undef
+  22:62  error  'api' is not defined           no-undef
+  27:43  error  'TMDB' is not defined          no-undef
+  28:42  error  'TMDB' is not defined          no-undef
+  31:54  error  'esc' is not defined           no-undef
+  31:83  error  'esc' is not defined           no-undef
+  32:54  error  'esc' is not defined           no-undef
+  33:38  error  'esc' is not defined           no-undef
+  39:30  error  'esc' is not defined           no-undef
+  39:34  error  'auth' is not defined          no-undef
+  40:37  error  'esc' is not defined           no-undef
+  43:22  error  'esc' is not defined           no-undef
+  46:32  error  'esc' is not defined           no-undef
+  47:32  error  'esc' is not defined           no-undef
+  53:5   error  'fadeIn' is not defined        no-undef
+
+/Users/wallex/HTML/ReelShelfMovie/js/config.js
+   5:7  error  'TMDB' is assigned a value but never used      no-unused-vars
+  13:7  error  'SUPABASE' is assigned a value but never used  no-unused-vars
+
+/Users/wallex/HTML/ReelShelfMovie/js/favorites-page.js
+  19:16  error  'favorites' is not defined          no-undef
+  20:60  error  'api' is not defined                no-undef
+  38:12  error  'favorites' is not defined          no-undef
+  39:31  error  'movieCard' is not defined          no-undef
+  46:1   error  'bootPage' is not defined           no-undef
+  48:8   error  'app' is not defined                no-undef
+  52:18  error  'authUrl' is not defined            no-undef
+  52:63  error  'authUrl' is not defined            no-undef
+  55:3   error  'bindFavButtons' is not defined     no-undef
+  55:44  error  'favorites' is not defined          no-undef
+  56:3   error  'bindImageFallback' is not defined  no-undef
+  58:7   error  'favorites' is not defined          no-undef
+  60:3   error  'fadeIn' is not defined             no-undef
+
+/Users/wallex/HTML/ReelShelfMovie/js/favorites.js
+   3:7   error  'favorites' is assigned a value but never used  no-unused-vars
+   9:73  error  'e' is defined but never used                   no-unused-vars
+   9:76  error  Empty block statement                           no-empty
+  14:10  error  'app' is not defined                            no-undef
+  14:74  error  'e' is defined but never used                   no-unused-vars
+  14:77  error  Empty block statement                           no-empty
+  15:35  error  'db' is not defined                             no-undef
+  18:22  error  'app' is not defined                            no-undef
+  36:10  error  'app' is not defined                            no-undef
+  38:31  error  'db' is not defined                             no-undef
+  39:24  error  'app' is not defined                            no-undef
+  52:29  error  'db' is not defined                             no-undef
+
+/Users/wallex/HTML/ReelShelfMovie/js/home.js
+   17:1   error  'bindFavButtons' is not defined        no-undef
+   18:1   error  'bindImageFallback' is not defined     no-undef
+   20:17  error  'createVirtualGrid' is not defined     no-undef
+   23:22  error  'movieCard' is not defined             no-undef
+   26:18  error  'createInfiniteScroll' is not defined  no-undef
+   62:47  error  'api' is not defined                   no-undef
+   63:51  error  'api' is not defined                   no-undef
+   64:23  error  'api' is not defined                   no-undef
+   72:21  error  'fadeIn' is not defined                no-undef
+   90:30  error  'api' is not defined                   no-undef
+   93:67  error  'esc' is not defined                   no-undef
+   94:7   error  'fadeIn' is not defined                no-undef
+  133:1   error  'bootPage' is not defined              no-undef
+
+/Users/wallex/HTML/ReelShelfMovie/js/infinite-scroll.js
+  1:10  error  'createInfiniteScroll' is defined but never used  no-unused-vars
+
+/Users/wallex/HTML/ReelShelfMovie/js/movie.js
+  15:1    error  'bootPage' is not defined         no-undef
+  23:21   error  'api' is not defined              no-undef
+  26:21   error  'app' is not defined              no-undef
+  26:33   error  'favorites' is not defined        no-undef
+  31:81   error  'TMDB' is not defined             no-undef
+  34:42   error  'posterUrl' is not defined        no-undef
+  34:76   error  'esc' is not defined              no-undef
+  34:128  error  'esc' is not defined              no-undef
+  37:34   error  'CONTENT_LANG' is not defined     no-undef
+  37:51   error  'esc' is not defined              no-undef
+  38:64   error  'CONTENT_LANG' is not defined     no-undef
+  38:81   error  'esc' is not defined              no-undef
+  45:80   error  'esc' is not defined              no-undef
+  46:50   error  'CONTENT_LANG' is not defined     no-undef
+  46:67   error  'esc' is not defined              no-undef
+  52:5    error  'fadeIn' is not defined           no-undef
+  56:12   error  'app' is not defined              no-undef
+  56:24   error  'showSignInToast' is not defined  no-undef
+  59:27   error  'favorites' is not defined        no-undef
+  63:9    error  'updateFavCount' is not defined   no-undef
+  66:9    error  'showToast' is not defined        no-undef
+
+/Users/wallex/HTML/ReelShelfMovie/js/profile.js
+    2:1   error  'bootPage' is not defined        no-undef
+    3:8   error  'requireLogin' is not defined    no-undef
+    5:13  error  'app' is not defined             no-undef
+   12:32  error  'esc' is not defined             no-undef
+   12:36  error  'auth' is not defined            no-undef
+   14:35  error  'esc' is not defined             no-undef
+   14:39  error  'auth' is not defined            no-undef
+   15:29  error  'esc' is not defined             no-undef
+   15:33  error  'app' is not defined             no-undef
+   16:38  error  'esc' is not defined             no-undef
+   34:34  error  'esc' is not defined             no-undef
+   34:38  error  'auth' is not defined            no-undef
+   53:57  error  'esc' is not defined             no-undef
+   57:56  error  'esc' is not defined             no-undef
+   61:81  error  'esc' is not defined             no-undef
+   71:5   error  'fadeIn' is not defined          no-undef
+   77:13  error  'auth' is not defined            no-undef
+   83:7   error  'bindPhoneInput' is not defined  no-undef
+   86:22  error  'cleanPhoneRest' is not defined  no-undef
+   89:17  error  'auth' is not defined            no-undef
+  103:21  error  'rules' is not defined           no-undef
+  106:17  error  'auth' is not defined            no-undef
+  123:21  error  'rules' is not defined           no-undef
+  123:56  error  'rules' is not defined           no-undef
+  123:89  error  'rules' is not defined           no-undef
+  128:23  error  'auth' is not defined            no-undef
+  132:17  error  'auth' is not defined            no-undef
+  134:11  error  'renderNav' is not defined       no-undef
+
+/Users/wallex/HTML/ReelShelfMovie/js/reviews-ui.js
+   10:8   error  'app' is not defined              no-undef
+   13:27  error  'authUrl' is not defined          no-undef
+   13:72  error  'authUrl' is not defined          no-undef
+   14:15  error  'auth' is not defined             no-undef
+   16:32  error  'esc' is not defined              no-undef
+   16:36  error  'auth' is not defined             no-undef
+   16:55  error  'auth' is not defined             no-undef
+   21:48  error  'esc' is not defined              no-undef
+   21:52  error  'auth' is not defined             no-undef
+   33:3   error  'fadeIn' is not defined           no-undef
+   44:27  error  'reviews' is not defined          no-undef
+   48:44  error  'esc' is not defined              no-undef
+   48:72  error  'esc' is not defined              no-undef
+   50:27  error  'esc' is not defined              no-undef
+   51:35  error  'esc' is not defined              no-undef
+   53:19  error  'reviews' is not defined          no-undef
+   55:20  error  'esc' is not defined              no-undef
+   64:7   error  'fadeIn' is not defined           no-undef
+   76:15  error  'reviews' is not defined          no-undef
+   90:15  error  'reviews' is not defined          no-undef
+   98:10  error  'app' is not defined              no-undef
+   98:22  error  'showSignInToast' is not defined  no-undef
+   99:10  error  'auth' is not defined             no-undef
+  105:13  error  'reviews' is not defined          no-undef
+  116:1   error  'bootPage' is not defined         no-undef
+
+/Users/wallex/HTML/ReelShelfMovie/js/reviews.js
+   4:7   error  'reviews' is assigned a value but never used  no-unused-vars
+   5:30  error  'app' is not defined                          no-undef
+   5:62  error  'app' is not defined                          no-undef
+   8:35  error  'db' is not defined                           no-undef
+  17:9   error  'app' is not defined                          no-undef
+  18:50  error  'db' is not defined                           no-undef
+  21:24  error  'app' is not defined                          no-undef
+  35:33  error  'db' is not defined                           no-undef
+  38:20  error  'app' is not defined                          no-undef
+  49:32  error  'app' is not defined                          no-undef
+  52:26  error  'db' is not defined                           no-undef
+  54:26  error  'db' is not defined                           no-undef
+  56:26  error  'db' is not defined                           no-undef
+  66:29  error  'db' is not defined                           no-undef
+  77:29  error  'db' is not defined                           no-undef
+
+/Users/wallex/HTML/ReelShelfMovie/js/ui.js
+    1:10  error  'fadeIn' is defined but never used             no-unused-vars
+    9:10  error  'renderNav' is defined but never used          no-unused-vars
+   12:7   error  'app' is not defined                           no-undef
+   15:63  error  'auth' is not defined                          no-undef
+   17:46  error  'favorites' is not defined                     no-undef
+   22:18  error  'authUrl' is not defined                       no-undef
+   23:18  error  'authUrl' is not defined                       no-undef
+   30:58  error  'LANG' is not defined                          no-undef
+   34:34  error  'LANG' is not defined                          no-undef
+   43:28  error  'favorites' is not defined                     no-undef
+   55:42  error  'TMDB' is not defined                          no-undef
+   57:10  error  'movieCard' is defined but never used          no-unused-vars
+   60:17  error  'favorites' is not defined                     no-undef
+   71:34  error  'CONTENT_LANG' is not defined                  no-undef
+   81:10  error  'bindFavButtons' is defined but never used     no-unused-vars
+   86:10  error  'app' is not defined                           no-undef
+   91:25  error  'favorites' is not defined                     no-undef
+  107:10  error  'bindImageFallback' is defined but never used  no-unused-vars
+  148:16  error  'authUrl' is not defined                       no-undef
+  150:16  error  'authUrl' is not defined                       no-undef
+
+/Users/wallex/HTML/ReelShelfMovie/js/virtual-grid.js
+  2:10  error  'createVirtualGrid' is defined but never used  no-unused-vars
+
+✖ 204 problems (204 errors, 0 warnings)
+

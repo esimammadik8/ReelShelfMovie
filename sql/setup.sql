@@ -80,10 +80,6 @@ grant execute on function public.username_available(text) to anon, authenticated
 create table if not exists public.favorites (
   user_id      uuid   not null default auth.uid() references auth.users(id) on delete cascade,
   movie_id     bigint not null,
-  title        text   not null,
-  poster_path  text,
-  vote_average numeric,
-  release_date text,
   created_at   timestamptz not null default now(),
   primary key (user_id, movie_id)
 );
@@ -271,3 +267,8 @@ drop table if exists public.ratings;
 -- If you want to remove them, uncomment the next line:
 -- delete from public.comments where user_id in (select id from auth.users where is_anonymous);
 -- (Anonymous users themselves: Dashboard → Authentication → Users → filter "Anonymous" → delete.)
+alter table public.favorites
+  drop column title,
+  drop column poster_path,
+  drop column vote_average,
+  drop column release_date;

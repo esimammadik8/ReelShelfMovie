@@ -1,0 +1,71 @@
+=== TOP-LEVEL DEFINITIONS ===
+js/api.js:3:const LANG = localStorage.getItem("lang") === "fa-IR" ? "fa-IR" : "en-US";
+js/api.js:4:const CONTENT_LANG = LANG === "fa-IR" ? "fa" : "en";
+js/api.js:5:async function tmdb(path, params = {}) {
+js/api.js:18:const api = {
+js/app.js:3:const appReady = (async () => {
+js/app.js:15:let navDrawn = false;
+js/app.js:16:function bootPage(active, fn, opts = {}) {
+js/app.js:28:function requireLogin() {
+js/auth.js:3:const db = window.supabase ? window.supabase.createClient(SUPABASE.URL, SUPABASE.KEY) : null;
+js/auth.js:6:const app = { user: null, profile: null };
+js/auth.js:9:const rules = {
+js/auth.js:39:function cleanPhoneRest(v) {
+js/auth.js:44:function bindPhoneInput(input) {
+js/auth.js:54:function authUrl(mode = "signin") {
+js/auth.js:64:const auth = {
+js/config.js:3:const PROXY = "https://reelshelfmovie.esimammadik8.workers.dev";
+js/config.js:5:const TMDB = {
+js/config.js:13:const SUPABASE = {
+js/favorites-page.js:1:const grid = document.getElementById("grid");
+js/favorites-page.js:2:const status = document.getElementById("status");
+js/favorites-page.js:3:let movies = [];
+js/favorites-page.js:8:function showSkeleton() {
+js/favorites-page.js:16:const live = new Map();   // movie id -> fresh data
+js/favorites-page.js:18:async function refreshFromTmdb() {
+js/favorites-page.js:25:function view(m) {
+js/favorites-page.js:37:function draw() {
+js/favorites.js:3:const favorites = {
+js/home.js:1:const grid = document.getElementById("grid");
+js/home.js:2:const sentinel = document.getElementById("sentinel"); 
+js/home.js:3:const status = document.getElementById("status");
+js/home.js:4:const moreBtn = document.getElementById("more");
+js/home.js:5:const chipsBox = document.getElementById("chips");
+js/home.js:6:const searchInput = document.getElementById("search");
+js/home.js:7:const heading = document.getElementById("heading");
+js/home.js:10:let movies = [];   
+js/home.js:11:let state = { mode: "popular", query: "", genre: null, page: 1, totalPages: 1 };
+js/home.js:12:let isLoading = true;                //???????????????????????//
+js/home.js:13:let requestId = 0;    
+js/home.js:14:let failed = false;                 //???????????????????????//
+js/home.js:20:const virtual = createVirtualGrid({
+js/home.js:26:const infinite = createInfiniteScroll({
+js/home.js:31:function canLoadMore() {
+js/home.js:35:function updateMoreButton() {
+js/home.js:46:async function load(reset) {
+js/home.js:88:async function loadGenres() {
+js/home.js:114:let timer;
+js/infinite-scroll.js:1:function createInfiniteScroll({ 
+js/movie.js:1:const BACK = new Map([
+js/movie.js:6:const cameFrom = sessionStorage.getItem("backTo");
+js/movie.js:12:const box = document.getElementById("detail");
+js/movie.js:13:const id = new URLSearchParams(location.search).get("id");
+js/reviews-ui.js:5:function renderReviews(movieId) {
+js/reviews.js:4:const reviews = {
+js/ui.js:1:function fadeIn(el, delay = 60) {
+js/ui.js:9:function renderNav(active) {
+js/ui.js:41:function updateFavCount() {
+js/ui.js:46:function esc(s) {
+js/ui.js:55:function posterUrl(path) { return path ? TMDB.IMG + path : ""; }
+js/ui.js:57:function movieCard(m, opts = {}) {
+js/ui.js:81:function bindFavButtons(container, getMovies, onChange) {
+js/ui.js:107:function bindImageFallback(container) {
+js/ui.js:120:let toastTimer;
+js/ui.js:121:function hideToast() {
+js/ui.js:127:function showToast(html, ms = 8000) {
+js/ui.js:146:function showSignInToast() {
+js/virtual-grid.js:2:function createVirtualGrid({ container, getItems, renderItem, buffer = 2 }) {
+
+=== WINDOW ASSIGNMENTS ===
+
+=== INLINE HANDLERS ===

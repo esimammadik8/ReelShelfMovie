@@ -13,7 +13,7 @@ bootPage(
     function draw() {
       const phone = p && p.phone;
       box.innerHTML = `
-      <h2>Your account</h2>
+      <h2>Welcome ${esc(auth.username())} You can view and change your information at any time.</h2>
       <dl class="info">
         <dt>User ID</dt><dd>@${esc(auth.username())}
           ${p ? `<button type="button" class="c-del" id="id-toggle">Change</button>` : ""}</dd>

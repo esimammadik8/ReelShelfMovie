@@ -911,6 +911,12 @@ main.narrow {
   min-width: 0;
 }
 .mc-movie {
+  display: inline-block;
+  max-width: 100%;
+  white-space: normal;
+  box-decoration-break: slice;
+  -webkit-box-decoration-break: slice;
+  line-height: 1.8;
   padding: 6px 12px;
   border: 1px solid var(--line);
   border-radius: 16px;

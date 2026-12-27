@@ -821,7 +821,7 @@ main.narrow {
   position: relative;
   display: flex;
   align-items: flex-end;
-  height: 200px;
+  height: 300px;
   margin-bottom: 14px;
   padding: 18px 22px;
   overflow: hidden;
@@ -852,6 +852,9 @@ main.narrow {
 }
 .mc-group .comment-list {
   margin-top: 0;
+  display: grid;
+  gap: 4px;
+  grid-template-columns: repeat(2, 1fr);
 }
 
 /* small screens: the header gets taller when it wraps */

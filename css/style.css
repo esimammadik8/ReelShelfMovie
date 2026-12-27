@@ -814,47 +814,207 @@ main.narrow {
 }
 
 /* my comments */
-.mc-group {
-  margin: 0 0 36px;
-}
-.mc-banner {
+.mc-hero {
   position: relative;
   display: flex;
   align-items: flex-end;
-  height: 300px;
-  margin-bottom: 14px;
-  padding: 18px 22px;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 150px;
+  margin-bottom: 8px;
+  padding: 28px 28px 24px;
   overflow: hidden;
-  text-decoration: none;
+  background:
+    radial-gradient(520px 200px at 88% 0%, rgba(0, 255, 4, 0.14), transparent),
+    linear-gradient(120deg, #101a14 0%, #1a1625 100%);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.mc-name {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.mc-sub {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+.mc-tagline {
+  margin: 0;
+  color: var(--muted);
+  font-style: italic;
+  text-align: end;
+}
+.mc-tagline::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 2px;
+  margin: 8px 0 0;
+  margin-inline-start: auto;
+  background: var(--accent);
+}
+.mc-head h2 {
+  margin: 28px 0 4px;
+  font-size: clamp(1.6rem, 3.5vw, 2rem);
+  font-weight: 800;
+}
+.mc-head p {
+  margin: 0 0 22px;
+  color: var(--muted);
+}
+
+/* one card per movie: poster + title on top, the user's comments below */
+.mc-card {
+  margin: 0 0 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.mc-summary {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  cursor: pointer;
+  list-style: none;
+}
+.mc-summary::-webkit-details-marker {
+  display: none;
+}
+.mc-summary:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+.mc-summary:focus-visible {
+  outline-offset: -2px;
+}
+.mc-poster {
+  flex: none;
+  width: 104px;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.mc-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mc-info {
+  flex: 1;
+  min-width: 0;
+}
+.mc-movie {
   color: var(--text);
-  background: var(--surface) center top / cover no-repeat;
+  font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.mc-movie:hover {
+  color: var(--accent);
+}
+.mc-year {
+  margin-inline-start: 6px;
+  color: var(--muted);
+  font-size: 0.95em;
+  font-weight: 400;
+}
+.mc-rate {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+.mc-rate strong {
+  color: var(--accent);
+}
+.mc-chev {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+}
+.mc-card[open] .mc-chev {
+  transform: rotate(180deg);
+}
+
+.mc-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  /* left edge lines up with the movie title (16 + poster 104 + gap 18) */
+  padding: 0 16px 16px;
+  padding-inline-start: 138px;
+  list-style: none;
+}
+.mc-comment {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 6px 20px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
-.mc-banner::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(21, 19, 28, 0.05),
-    rgba(21, 19, 28, 0.9)
-  );
+.mc-text {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
-.mc-banner:hover {
-  border-color: var(--accent);
+.mc-date {
+  color: var(--muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
 }
-.mc-title {
-  position: relative;
-  font-size: clamp(1.3rem, 3.5vw, 1.9rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+.mc-votes {
+  display: flex;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
-.mc-group .comment-list {
-  margin-top: 0;
-  display: grid;
-  gap: 4px;
-  grid-template-columns: repeat(2, 1fr);
+
+@media (max-width: 640px) {
+  .mc-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px 18px;
+  }
+  .mc-tagline {
+    text-align: start;
+  }
+  .mc-tagline::after {
+    margin-inline-start: 0;
+  }
+  .mc-summary {
+    gap: 14px;
+    padding: 12px;
+  }
+  .mc-poster {
+    width: 72px;
+  }
+  .mc-list {
+    padding: 0 12px 12px;
+  }
+  .mc-text {
+    grid-column: 1 / -1;
+  }
+  .mc-comment {
+    grid-template-columns: 1fr auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mc-chev {
+    transition: none;
+  }
 }
 
 /* small screens: the header gets taller when it wraps */
@@ -893,9 +1053,6 @@ main.narrow {
     right: 14px;
     left: 14px;
     max-width: none;
-  }
-  .mc-banner {
-    height: 150px;
   }
 }
 
@@ -989,6 +1146,11 @@ main.narrow {
 }
 
 /* my comments page */
+.sk-mcard {
+  height: 190px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+}
 .sk-banner {
   height: 200px;
   margin-bottom: 14px;

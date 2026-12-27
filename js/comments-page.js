@@ -1,14 +1,62 @@
 import { bootPage, requireLogin } from "./app.js";
-import { TMDB } from "./config.js";
 import { api } from "./api.js";
 import { auth } from "./auth.js";
 import { reviews } from "./reviews.js";
-import { esc, fadeIn } from "./ui.js";
-// "My comments": every comment the user wrote, grouped under the movie's big banner
+import { esc, fadeIn, posterUrl } from "./ui.js";
+
+// "My comments": one card per movie, with every comment the user wrote on it
+
+const formatDate = (d) =>
+  new Date(d).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+
+function commentRow(c) {
+  return `
+    <li class="mc-comment">
+      <p class="mc-text">${esc(c.text)}</p>
+      <time class="mc-date" datetime="${esc(c.date)}">${esc(formatDate(c.date))}</time>
+      <div class="mc-votes">
+        <span title="Likes">👍 ${esc(c.likes)}</span>
+        <span title="Dislikes">👎 ${esc(c.dislikes)}</span>
+      </div>
+    </li>`;
+}
+
+// m = movie data from TMDB (null if it could not be loaded)
+function movieGroup(id, m, comments) {
+  const title = m ? m.title : "Movie #" + id;
+  const year = m && m.release_date ? m.release_date.slice(0, 4) : "";
+  const rating = m && m.vote_average ? m.vote_average.toFixed(1) : "–";
+  const poster = m ? posterUrl(m.poster_path) : "";
+  const href = "movie.html?id=" + encodeURIComponent(id);
+  return `
+    <details class="mc-card" open>
+      <summary class="mc-summary">
+        <span class="mc-poster">${poster ? `<img src="${esc(poster)}" alt="" loading="lazy">` : ""}</span>
+        <div class="mc-info">
+          <a class="mc-movie" href="${esc(href)}">${esc(title)}${year ? `<span class="mc-year">(${esc(year)})</span>` : ""}</a>
+          <p class="mc-rate">★ <strong>${esc(rating)}</strong>/10</p>
+        </div>
+        <svg class="mc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </summary>
+      <ul class="mc-list">${comments.map(commentRow).join("")}</ul>
+    </details>`;
+}
+
 bootPage(
   "comments",
   async () => {
     if (!requireLogin()) return;
+
+    document.getElementById("mc-name").textContent =
+      auth.fullName() || "@" + auth.username();
+
     const box = document.getElementById("my-comments");
 
     try {
@@ -32,47 +80,7 @@ bootPage(
       box.innerHTML = ids
         .map((id, i) => {
           const m = results[i].status === "fulfilled" ? results[i].value : null;
-          const title = m ? m.title : "Movie #" + id;
-          const img =
-            m &&
-            (m.backdrop_path
-              ? TMDB.IMG_BIG + m.backdrop_path
-              : m.poster_path
-                ? TMDB.IMG_BIG + m.poster_path
-                : "");
-          return `
-        <section class="mc-group">
-          <a class="mc-banner" href="movie.html?id=${esc(id)}" aria-label="Open ${esc(title)}"
-             ${img ? `style="background-image:url('${esc(img)}')"` : ""}>
-            <span class="mc-title">${esc(title)}</span>
-          </a>
-          <ul class="comment-list">
-            ${groups
-              .get(id)
-              .map(
-                (c) => `
-              <li class="comment">
-                <div class="c-head">
-                  <strong>@${esc(auth.username())}</strong>
-                  <time datetime="${esc(c.date)}">${new Date(
-                    c.date,
-                  ).toLocaleDateString("en-US", {
-                    year: "numeric",
-                    month: "short",
-                    day: "numeric",
-                  })}</time>
-                </div>
-                <p>${esc(c.text)}</p>
-                  <div class="c-stats">
-                    <p> </p>
-                    <span>👍 ${esc(c.likes)}</span>
-                    <span>👎 ${esc(c.dislikes)}</span>
-                  </div>
-              </li>`,
-              )
-              .join("")}
-          </ul>
-        </section>`;
+          return movieGroup(id, m, groups.get(id));
         })
         .join("");
       fadeIn(box);

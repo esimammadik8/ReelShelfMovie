@@ -21,7 +21,6 @@ html {
 body {
   overflow-anchor: none;
   margin: 0;
-  background: var(--bg);
   color: var(--text);
   font-family:
     "Bricolage Grotesque",
@@ -31,6 +30,10 @@ body {
     "Segoe UI",
     sans-serif;
   line-height: 1.5;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 a {
   color: var(--accent);

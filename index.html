@@ -33,35 +33,22 @@
         <!--genre chips-->
       </section>
 
-      <section>
-        <h2 id="heading">Popular now</h2>
-        <div id="grid" class="grid"></div>
-        <div id="sentinel" aria-hidden="true"></div>
-        <p id="status" class="status" role="status"></p>
-        <!--?????????????????????????????????-->
-        <!-- skeleton cards: shown by CSS only while the grid and the status are both empty -->
-        <div class="grid grid-skel" aria-hidden="true">
-          <div class="skel-card"></div>
-          <div class="skel-card"></div>
-          <div class="skel-card"></div>
-          <div class="skel-card"></div>
-          <div class="skel-card"></div>
-          <div class="skel-card"></div>
-          <div class="skel-card"></div>
-          <div class="skel-card"></div>
-          <div class="skel-card"></div>
-          <div class="skel-card"></div>
-          <div class="skel-card"></div>
-          <div class="skel-card"></div>
-        </div>
-        <button id="more" class="btn" hidden>Load more</button>
-      </section>
-    </main>
-    <!--hello here are carts and sentinel aria -->
+    <section>
+      <h2 id="heading">Popular now</h2>
+      <div id="grid" class="grid"></div>
+      <div id="sentinel" aria-hidden="true"></div>
+      <p id="status" class="status" role="status"></p>           <!--?????????????????????????????????-->
+      <!-- skeleton cards: shown by CSS only while the grid and the status are both empty -->
+      <div class="grid grid-skel" aria-hidden="true">
+        <div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div>
+      </div>
+      <button id="more" class="btn" hidden>Load more</button>
+    </section>
+  </main>
+<!--hello here are carts and sentinel aria -->
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script type="module" src="js/home.js"></script>
-
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="js/home.js"></script>
     <!--it's important to call them In the order that it should be.-->
   </body>
 </html>

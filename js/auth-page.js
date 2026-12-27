@@ -185,6 +185,14 @@ bootPage(
         return;
       }
 
+      // NEW: browser limit, checked before any request is sent
+      if (!canSignUp()) {
+        formError(
+          `Too many accounts were created from this browser. Please try again in ${waitText()}.`,
+        );
+        return;
+      }
+
       const btn = e.submitter || e.target.querySelector("button[type=submit]");
       btn.disabled = true;
       try {
@@ -201,20 +209,21 @@ bootPage(
           lastName: v.last,
           phone: v.rest ? "09" + v.rest : "",
         });
+        recordSignUp(); // NEW: only reached when the account was really created
         if (signedIn) {
           location.href = backHref;
           return;
         }
-        // No session came back: Supabase "Confirm email" is still ON in the dashboard.
-        // Our code sends nothing itself; turn that switch off so no email is ever sent.
-        panel.innerHTML = `
-        <h2>Account saved</h2>
-        <p>Your account was created. You can now <a href="#" data-mode="signin">Sign in</a>.</p>`;
+        panel.innerHTML = `...`;   // unchanged
       } catch (err) {
-        formError(err.message);
+        // NEW: friendly text when the Supabase rate limit is reached
+        if (err.status === 429 || err.code === "over_request_rate_limit") {
+          formError("Too many attempts. Please wait a few minutes and try again.");
+        } else {
+          formError(err.message);
+        }
         btn.disabled = false;
       }
-    }
 
     // switch between the two tabs / links
     panel.addEventListener("click", (e) => {

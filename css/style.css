@@ -1,6 +1,6 @@
 :root {
   --bg: #0a0f0a;
-  --surface: #211e2b;
+  --surface: #2b1e2b;
   --line: #342f42;
   --text: #efeaf6;
   --muted: #a39cb3;
@@ -32,7 +32,6 @@ body {
   line-height: 1.5;
   background-size: cover;
   background-position: center;
-  background-repeat: no-repeat;
   background-attachment: fixed;
 }
 a {
@@ -161,6 +160,7 @@ main {
   border: 1px solid var(--line);
   border-radius: 99px;
   padding: 5px 14px;
+  background: var(--surface);;
 }
 .chip:hover {
   color: var(--text);

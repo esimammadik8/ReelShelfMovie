@@ -13,11 +13,11 @@ function readLog() {
   }
 }
 
-export function canSignUp() {
+function canSignUp() {
   return readLog().length < MAX;
 }
 
-export function recordSignUp() {
+function recordSignUp() {
   const list = readLog();
   list.push(Date.now());
   try {
@@ -28,7 +28,7 @@ export function recordSignUp() {
 }
 
 // text like "5h 12m" for the message
-export function waitText() {
+function waitText() {
   const list = readLog();
   if (list.length < MAX) return "";
   const ms = list[list.length - MAX] + WINDOW_MS - Date.now();

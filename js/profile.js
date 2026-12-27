@@ -1,6 +1,6 @@
 import { bootPage, requireLogin } from "./app.js";
 import { app, auth, rules, cleanPhoneRest, bindPhoneInput } from "./auth.js";
-import { renderNav, esc, fadeIn } from "./ui.js";
+import { renderNav, esc, fadeIn, addBackgroundCover } from "./ui.js";
 
 // Account page: user id, email, log out, phone, password
 bootPage(
@@ -198,3 +198,4 @@ bootPage(
   },
   { toast: false },
 );
+addBackgroundCover();

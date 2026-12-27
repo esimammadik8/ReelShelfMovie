@@ -2,7 +2,7 @@ import { bootPage } from "./app.js";
 import { app, authUrl } from "./auth.js";
 import { api } from "./api.js";
 import { favorites } from "./favorites.js";
-import { movieCard, bindFavButtons, bindImageFallback, fadeIn } from "./ui.js";
+import { movieCard, bindFavButtons, bindImageFallback, fadeIn, addBackgroundCover } from "./ui.js";
 
 const grid = document.getElementById("grid");
 const status = document.getElementById("status");
@@ -71,3 +71,4 @@ bootPage("fav", async () => {
   draw();
   fadeIn(grid);
 });
+addBackgroundCover();

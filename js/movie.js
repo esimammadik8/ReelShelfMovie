@@ -3,6 +3,7 @@ import { TMDB } from "./config.js";
 import { api, CONTENT_LANG } from "./api.js";
 import { app } from "./auth.js";
 import { favorites } from "./favorites.js";
+import { addBackgroundCover } from "./ui.js";
 import {
   posterUrl,
   esc,
@@ -95,3 +96,4 @@ bootPage("", async function () {
     box.removeAttribute("aria-busy"); // loading is over, whether it worked or failed
   }
 });
+addBackgroundCover();

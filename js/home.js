@@ -2,6 +2,7 @@ import { bootPage } from "./app.js";
 import { api } from "./api.js";
 import { createVirtualGrid } from "./virtual-grid.js";
 import { createInfiniteScroll } from "./infinite-scroll.js";
+import { addBackgroundCover } from "./ui.js";
 import {
   movieCard,
   bindFavButtons,
@@ -164,19 +165,4 @@ bootPage("home", () => {
   load(true);
 });
 //loading (starts after the session is known, so hearts are drawn correctly)
-const backgrounds = [
-    "image/back0.png",
-    "image/back1.png",
-    "image/back2.png",
-    "image/back0.png",
-    "image/back5.png",
-    "image/back6.png",
-    "image/back7.png",
-    "image/back8.png",
-    "image/back9.png",
-    "image/back.png"
-];
-
-const randomIndex = Math.floor(Math.random() * backgrounds.length);
-
-document.body.style.backgroundImage = `url("${backgrounds[randomIndex]}")`;
+addBackgroundCover();

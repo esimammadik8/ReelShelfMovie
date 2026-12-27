@@ -224,6 +224,7 @@ bootPage(
         }
         btn.disabled = false;
       }
+    }
 
     // switch between the two tabs / links
     panel.addEventListener("click", (e) => {
@@ -237,5 +238,5 @@ bootPage(
     draw();
     fadeIn(panel);
   },
-  { toast: false },
+  { toast: false }
 );

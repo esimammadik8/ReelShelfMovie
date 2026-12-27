@@ -970,7 +970,7 @@ main.narrow {
   align-items: center;
   gap: 6px 20px;
   padding: 12px 14px;
-  background: rgba(1, 33, 0, 0.804);
+  background: rgba(42, 46, 42, 0.277);
   border: 1px solid #c3ffc37d;
   border-radius: var(--radius);
 }

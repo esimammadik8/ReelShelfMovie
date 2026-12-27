@@ -36,3 +36,4 @@ export function waitText() {
   const m = Math.ceil((ms % 3600000) / 60000);
   return `${h}h ${m}m`;
 }
+export { canSignUp, recordSignUp, waitText };

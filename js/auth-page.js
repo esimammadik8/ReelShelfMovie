@@ -1,6 +1,7 @@
 import { bootPage } from "./app.js";
 import { app, auth, rules, cleanPhoneRest, bindPhoneInput } from "./auth.js";
 import { renderNav, fadeIn } from "./ui.js";
+import { canSignUp, recordSignUp, waitText } from "./signup-limit.js";
 // Sign in / Sign up page
 bootPage(
   "auth",

@@ -877,7 +877,7 @@ main.narrow {
 }
 .mc-summary {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 18px;
   padding: 16px;
   cursor: pointer;
@@ -945,10 +945,12 @@ main.narrow {
   color: var(--accent);
 }
 .mc-chev {
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--line);
   flex: none;
   width: 22px;
   height: 22px;
-  color: var(--muted);
   transition: transform 0.2s ease;
 }
 .mc-card[open] .mc-chev {
@@ -958,8 +960,7 @@ main.narrow {
 .mc-list {
   display: grid;
   gap: 8px;
-  margin: 0;
-  /* left edge lines up with the movie title (16 + poster 104 + gap 18) */
+  margin: -60px 0 0;  /* left edge lines up with the movie title (16 + poster 104 + gap 18) */
   padding: 0 16px 16px;
   padding-inline-start: 138px;
   list-style: none;
@@ -1014,6 +1015,7 @@ main.narrow {
   }
   .mc-list {
     padding: 0 12px 12px;
+    margin: 0;
   }
   .mc-text {
     grid-column: 1 / -1;

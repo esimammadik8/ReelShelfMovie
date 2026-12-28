@@ -1,6 +1,6 @@
 :root {
   --bg: #0a0f0a;
-  --surface: #211e2b;
+  --surface: #2b1e2b;
   --line: #342f42;
   --text: #efeaf6;
   --muted: #a39cb3;
@@ -21,7 +21,6 @@ html {
 body {
   overflow-anchor: none;
   margin: 0;
-  background: var(--bg);
   color: var(--text);
   font-family:
     "Bricolage Grotesque",
@@ -31,6 +30,9 @@ body {
     "Segoe UI",
     sans-serif;
   line-height: 1.5;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
 }
 a {
   color: var(--accent);
@@ -158,6 +160,7 @@ main {
   border: 1px solid var(--line);
   border-radius: 99px;
   padding: 5px 14px;
+  background: var(--surface);;
 }
 .chip:hover {
   color: var(--text);

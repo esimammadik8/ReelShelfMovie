@@ -2,6 +2,7 @@ import { bootPage } from "./app.js";
 import { api } from "./api.js";
 import { createVirtualGrid } from "./virtual-grid.js";
 import { createInfiniteScroll } from "./infinite-scroll.js";
+import { addBackgroundCover } from "./ui.js";
 import {
   movieCard,
   bindFavButtons,
@@ -164,3 +165,4 @@ bootPage("home", () => {
   load(true);
 });
 //loading (starts after the session is known, so hearts are drawn correctly)
+addBackgroundCover();

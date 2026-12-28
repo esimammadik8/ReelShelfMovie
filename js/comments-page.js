@@ -3,7 +3,7 @@ import { TMDB } from "./config.js";
 import { api } from "./api.js";
 import { auth } from "./auth.js";
 import { reviews } from "./reviews.js";
-import { esc, fadeIn } from "./ui.js";
+import { esc, fadeIn, addBackgroundCover } from "./ui.js";
 // "My comments": every comment the user wrote, grouped under the movie's big banner
 bootPage(
   "comments",
@@ -84,3 +84,4 @@ bootPage(
   { toast: false },
 );
 sessionStorage.setItem("backTo", "my-comments.html");
+addBackgroundCover();
